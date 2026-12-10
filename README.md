@@ -8,7 +8,7 @@ Open **GIF → Favorites** to see both sources together, newest first. Click the
 
 ### Windows installer
 
-Download and run [ExpandedFavorites-Setup.exe](https://github.com/notjacobwashere/expandedfavorites/releases/latest/download/ExpandedFavorites-Setup.exe). Vencord must already be installed in the Windows Discord desktop app. The installer enables ExpandedFavorites and restarts any open supported Discord desktop clients. Closed clients stay closed.
+Download and run [ExpandedFavorites-Setup.exe](https://github.com/notjacobwashere/ExpandedFavorites/releases/latest/download/ExpandedFavorites-Setup.exe). Vencord must already be installed in the Windows Discord desktop app. The installer enables ExpandedFavorites and restarts any open supported Discord desktop clients. Closed clients stay closed.
 
 This installer supports the official Vencord 1.15.18 build at revision `ce9355e`, plus existing builds that already contain ExpandedFavorites. It checks the installed files before replacing an official build. Use the custom-build steps below for other releases or for a build that includes other userplugins.
 
@@ -23,9 +23,9 @@ Version 1.0.0 was verified on Discord Canary 1.0.1353 with Vencord 1.15.17. The 
 From your Vencord source directory, run these PowerShell commands:
 
 ```powershell
-git clone https://github.com/notjacobwashere/expandedfavorites.git ..\expandedfavorites
+git clone https://github.com/notjacobwashere/ExpandedFavorites.git ..\ExpandedFavorites
 New-Item -ItemType Directory -Force src\userplugins | Out-Null
-Copy-Item ..\expandedfavorites\expandedFavorites.discordDesktop src\userplugins -Recurse
+Copy-Item ..\ExpandedFavorites\ExpandedFavorites.discordDesktop src\userplugins -Recurse
 pnpm install --frozen-lockfile
 pnpm build --dev
 pnpm inject
@@ -35,7 +35,7 @@ Choose your Discord installation when prompted. Open **Settings → Vencord → 
 
 ## Local data
 
-The plugin creates `expandedfavorites\favorites.txt` inside the Windows Documents folder on the first overflow save. The UTF-8 file has one JSON record per line. Each local GIF record stores its account ID, URLs, dimensions, format, and save sequence. An ordering record tracks the relative position of account favorites while that account has overflow. GIF media files are loaded from their original URLs, which may expire. The plugin stores the list on the current PC and filters it by Discord account.
+The plugin creates `expandedfavorites\favorites.txt` inside the Windows Documents folder on the first overflow save. The existing folder name stays unchanged so updates can still find your saved GIFs. The UTF-8 file has one JSON record per line. Each local GIF record stores its account ID, URLs, dimensions, format, and save sequence. An ordering record tracks the relative position of account favorites while that account has overflow. GIF media files are loaded from their original URLs, which may expire. The plugin stores the list on the current PC and filters it by Discord account.
 
 Discord's existing favorites keep their displayed order when first recorded. Account GIFs first seen later, including favorites synced from another device, are placed according to when the plugin sees them.
 
